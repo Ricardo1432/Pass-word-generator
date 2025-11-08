@@ -1,0 +1,64 @@
+import random
+letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+numbers = "1234567890"
+symbols = "!#$%&'()*+,-.:;<=>?@[\"]^_`{|}~"
+
+def wrong_answer(answer):
+    answer = answer.lower()
+    while True:
+        if answer == "y" or answer == "n":
+            return answer
+        else:
+            answer = str(input("you have to either choose y or n "))
+
+def random_letter( L=0 , U=0):
+    if L == "y" and U == "y":
+        if random.randint(0, 1) == 1:
+            return random.choice(letters)
+        else:
+            return random.choice(letters.lower())
+    elif U == "y":
+        return random.choice(letters)
+    else:
+        return random.choice(letters.lower())
+
+def random_number():
+    return random.choice(numbers)
+
+def random_symbol():
+    return random.choice(symbols)
+
+def generate(num, sym, low, upp, length):
+    Password = ""
+    for i in range(length):
+        while True:
+            i = random.randint(0, 2)
+            if i == 0 and num == "y" :
+                Password += random_number()
+                break
+            if i == 1 and sym == "y" :
+                Password += random_symbol()
+                break
+            if i == 2 and (low == "y" or upp == "y") :
+                Password += random_letter(low,upp)
+                break
+    return Password
+
+while True:
+    length = int(input("write the lenth of your password: "))
+    while length <=  0:
+        length = int(input("Password lenth can not be so short: "))
+    sym = str(input("should if feature symbols? (y/n)"))
+    sym = wrong_answer(sym)
+    num = str(input("should if feature numbers? (y/n)"))
+    num = wrong_answer(num)
+    upp = str(input("should if feature uppercase letters? (y/n)"))
+    upp = wrong_answer(upp)
+    low = str(input("should if feature lowercase letters? (y/n)"))
+    low = wrong_answer(low)
+    print(f"your generated Password is: {generate(num=num, sym=sym, low=low, upp=upp, length= length )}")
+    x = input("if your done write \"a\" ")
+    if x.lower() == "a":
+        break
+
+
